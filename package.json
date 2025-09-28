@@ -1,0 +1,30 @@
+{
+  "name": "slurp-e",
+  "version": "1.0.0",
+  "description": "Absorb YouTube captions for LLM consumption with Internet Computer storage",
+  "scripts": {
+    "build": "webpack --mode=production",
+    "build:dev": "NODE_ENV=development webpack --mode=development",
+    "dev": "NODE_ENV=development webpack --mode=development --watch",
+    "start:local": "dfx start --background --clean",
+    "deploy:local": "dfx deploy",
+    "stop:local": "dfx stop"
+  },
+  "dependencies": {
+    "@dfinity/auth-client": "^2.1.0",
+    "@dfinity/identity": "^2.1.0"
+  },
+  "devDependencies": {
+    "assert": "^2.1.0",
+    "buffer": "^6.0.3",
+    "crypto-browserify": "^3.12.1",
+    "https-browserify": "^1.0.0",
+    "os-browserify": "^0.3.0",
+    "process": "^0.11.10",
+    "stream-browserify": "^3.0.0",
+    "stream-http": "^3.2.0",
+    "url": "^0.11.4",
+    "webpack": "^5.88.0",
+    "webpack-cli": "^5.1.0"
+  }
+}

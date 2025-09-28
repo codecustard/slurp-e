@@ -1,0 +1,43 @@
+type SaveCaptionRequest = 
+ record {
+   cleanedText: text;
+   summary: opt text;
+   title: text;
+   url: text;
+   videoId: text;
+   wasAiCleaned: bool;
+   wordCount: nat;
+ };
+type Result_1 = 
+ variant {
+   err: text;
+   ok: text;
+ };
+type Result = 
+ variant {
+   err: text;
+   ok;
+ };
+type CaptionData = 
+ record {
+   cleanedText: text;
+   id: text;
+   savedAt: int;
+   summarizedAt: opt int;
+   summary: opt text;
+   title: text;
+   url: text;
+   videoId: text;
+   wasAiCleaned: bool;
+   wordCount: nat;
+ };
+service : {
+  deleteCaption: (captionId: text) -> (Result);
+  getCaption: (captionId: text) -> (opt CaptionData);
+  getCaptionCount: () -> (nat) query;
+  getUserCaptions: () -> (vec CaptionData);
+  getUserCount: () -> (nat) query;
+  saveCaption: (request: SaveCaptionRequest) -> (Result_1);
+  updateCaptionSummary: (captionId: text, summary: text) -> (Result);
+  whoami: () -> (principal) query;
+}
